@@ -1,0 +1,18 @@
+﻿[Unit]
+Description=NovaMall Trade Platform
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/novamall
+Environment=NOVAMALL_JWT_SECRET=change-me-in-env
+ExecStart=/usr/bin/java -Xms256m -Xmx512m -jar /opt/novamall/nova-mall.jar --server.port=18081
+SuccessExitStatus=143
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

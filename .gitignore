@@ -1,0 +1,16 @@
+﻿# 运行数据与产物
+data/
+*.db
+*.mv.db
+*.trace.db
+*.lock.db
+*.jar
+*.log
+target/
+build/
+
+# IDE / 系统
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
