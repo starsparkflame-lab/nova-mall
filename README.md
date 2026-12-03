@@ -6,8 +6,9 @@
 - 运行端口：`18081`（Nginx 反代到 80）
 - 数据：默认 H2 文件库 `./data/mall.mv.db`，也可切 MySQL（`application-docker.yml`）
 
-> 说明：本仓库收录**前端静态资源、应用配置与部署脚本**。可执行产物 `nova-mall.jar`
-> 未入库（内含打包时的配置与凭据），生产包保留在服务器 `/opt/novamall/nova-mall.jar`。
+> 说明：仓库根目录已包含可运行产物 `nova-mall.jar`（约 50 MB，内含前端静态资源），
+> **克隆或下载后直接 `java -jar nova-mall.jar` 即可启动**。jar 内的配置已脱敏，
+> 敏感项通过下文的 environment variable 注入。
 
 ---
 
