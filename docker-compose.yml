@@ -1,0 +1,35 @@
+services:
+  app:
+    build: .
+    image: nova-mall:1.0.0
+    container_name: nova-mall
+    ports:
+      - "18081:18081"
+    environment:
+      TZ: Asia/Shanghai
+      # 演示数据：经营周期从 10 月 1 日到今天
+      APP_DEMO_SEED: "true"
+      APP_DEMO_START_DATE: "2026-10-01"
+      # 如需切 MySQL，取消下面两行与 mysql 服务的注释、并启用 SPRING_PROFILES_ACTIVE
+      # SPRING_PROFILES_ACTIVE: docker
+      # SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/novamall?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    volumes:
+      - nova-mall-data:/app/data
+    restart: unless-stopped
+
+  # mysql:
+  #   image: mysql:8.0
+  #   container_name: nova-mall-mysql
+  #   environment:
+  # MYSQL_ROOT_PASSWORD: root123
+  #     MYSQL_DATABASE: novamall
+  #     TZ: Asia/Shanghai
+  #   command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+  #   ports:
+  #     - "3306:3306"
+  #   volumes:
+  #     - nova-mall-mysql:/var/lib/mysql
+
+volumes:
+  nova-mall-data:
+  # nova-mall-mysql:

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NovaMall</string>
+    <string name="title_activity_main">NovaMall</string>
+    <string name="package_name">com.stellaborne.mall</string>
+    <string name="custom_url_scheme">com.stellaborne.mall</string>
+</resources>

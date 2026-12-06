@@ -1,0 +1,23 @@
+{
+  "appId": "com.stellaborne.mall",
+  "appName": "NovaMall",
+  "webDir": "www",
+  "server": {
+    "url": "https://mall.stellaborne.com/shop.html",
+    "cleartext": false,
+    "androidScheme": "https",
+    "allowNavigation": ["mall.stellaborne.com", "*.stellaborne.com"]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#FF5A1F",
+      "showSpinner": false
+    }
+  }
+}

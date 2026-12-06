@@ -1,0 +1,38 @@
+# NovaMall 常驻服务（Linux 服务器 / 云主机）
+#
+# 安装：
+#   sudo cp novamall.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable novamall     # 开机自启
+#   sudo systemctl start novamall
+#
+# 常用：
+#   sudo systemctl status novamall     # 查看状态
+#   sudo journalctl -u novamall -f     # 实时日志
+#   sudo systemctl restart novamall    # 重启
+#
+# 说明：
+#   1) 把 jar 放到 /opt/novamall/nova-mall.jar
+#   2) 工作目录 /opt/novamall，H2 数据会生成在 /opt/novamall/data 下
+#   3) 修改 User / 路径时同步改下面三处
+
+[Unit]
+Description=NovaMall 交易中台
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/novamall
+ExecStart=/usr/bin/java -Xms256m -Xmx512m -jar /opt/novamall/nova-mall.jar
+SuccessExitStatus=143
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# 生产环境建议改用 MySQL（application-docker.yml 已配好）
+#Environment=SPRING_PROFILES_ACTIVE=docker
+
+[Install]
+WantedBy=multi-user.target
