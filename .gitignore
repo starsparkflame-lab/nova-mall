@@ -85,3 +85,8 @@ desktop.ini
 *.rej
 *.swp
 *~
+
+# 运行日志
+server/logs.txt
+server/logs-err.txt
+*.log.err
